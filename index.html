@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taksu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1>Taksu</h1>
+        </div>
+        <p id="mood-text" class="mood-text">Memuat status beban hidup...</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="open-add-modal-btn" type="button" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Tugas</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="btn-icon" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <div id="settings-wrap" class="settings-wrap">
+          <button id="settings-btn" type="button" class="btn-icon" aria-label="Pengaturan" aria-expanded="false" aria-controls="settings-menu" title="Pengaturan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <div id="settings-menu" class="dropdown-menu hidden" role="menu">
+            <button id="enable-notif-btn" type="button" class="dropdown-item" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span id="notif-status-text">Aktifkan Notifikasi</span>
+            </button>
+
+            <div class="dropdown-divider"></div>
+
+            <button id="export-btn" type="button" class="dropdown-item" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export Backup (.json)</span>
+            </button>
+
+            <button id="import-btn" type="button" class="dropdown-item" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Import Backup (.json)</span>
+            </button>
+          </div>
+          <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Bento Stats Grid -->
+    <section class="bento-grid" aria-label="Ringkasan statistik tugas">
+      <div class="bento-card">
+        <span class="bento-label">Progres Selesai</span>
+        <div class="bento-value-row">
+          <span id="stat-progress-val" class="bento-value mono">0%</span>
+          <span id="stat-progress-sub" class="bento-sub">0/0 tugas</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <span class="bento-label">Aktif &amp; Telat</span>
+        <div class="bento-value-row">
+          <span id="stat-active-val" class="bento-value mono">0</span>
+          <span id="stat-overdue-sub" class="bento-pill">Aman semua</span>
+        </div>
+        <span class="bento-hint">Tugas belum selesai</span>
+      </div>
+
+      <div class="bento-card bento-card-focus">
+        <span class="bento-label">Fokus Hari Ini</span>
+        <div class="bento-value-row">
+          <span id="stat-focus-val" class="bento-value mono">0m</span>
+          <span id="stat-focus-sub" class="bento-sub">0 sesi</span>
+        </div>
+        <span class="bento-hint">Akumulasi timer fokus</span>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="search-input" placeholder="Cari judul, kategori, atau catatan..." aria-label="Cari tugas" />
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter tugas">
+          <button type="button" class="filter-btn active" data-filter="all">
+            <span>Semua</span>
+            <span id="count-all" class="filter-count mono">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="active">
+            <span>Belum</span>
+            <span id="count-active" class="filter-count mono">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="done">
+            <span>Selesai</span>
+            <span id="count-done" class="filter-count mono">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="overdue">
+            <span>Telat</span>
+            <span id="count-overdue" class="filter-count mono">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="clear-done-btn" class="btn-ghost-danger btn-sm hidden">
+          Bersihin Selesai
+        </button>
+      </div>
+    </section>
+
+    <ul id="task-list"></ul>
+  </main>
+
+  <!-- Mini Timer Melayang -->
+  <div id="mini-timer" class="mini-timer hidden" role="region" aria-label="Timer fokus aktif">
+    <div id="mini-timer-info" class="mini-timer-info" title="Klik untuk buka detail tugas">
+      <span class="mini-timer-dot" aria-hidden="true"></span>
+      <div class="mini-timer-meta">
+        <span id="mini-timer-title" class="mini-timer-title">Timer Fokus</span>
+        <span id="mini-timer-status" class="mini-timer-status">Lagi fokus...</span>
+      </div>
+    </div>
+
+    <span id="mini-timer-display" class="mini-timer-display mono">25:00</span>
+
+    <div class="mini-timer-actions">
+      <button id="mini-timer-toggle-btn" type="button" class="btn-primary btn-sm">Jeda</button>
+      <button id="mini-timer-open-btn" type="button" class="btn-secondary btn-sm">Detail</button>
+      <button id="mini-timer-reset-btn" type="button" class="btn-icon-sm btn-ghost-danger" aria-label="Hentikan dan reset timer" title="Reset timer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Tugas Baru -->
+  <div id="add-task-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-modal-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="add-modal-heading" class="modal-title">Tambah Tugas Baru</h2>
+        <button id="add-close-btn" type="button" class="btn-icon-sm" aria-label="Tutup form tambah">✕</button>
+      </div>
+
+      <form id="task-form" class="modal-form">
+        <div class="field">
+          <label for="title">Judul</label>
+          <input type="text" id="title" placeholder="Misal: Revisi laporan praktikum..." required />
+        </div>
+
+        <div class="field">
+          <label for="notes">Catatan (opsional)</label>
+          <textarea id="notes" rows="3" placeholder="Link Drive, ketentuan, atau detail singkat..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <input type="datetime-local" id="deadline" required />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="category">Kategori</label>
+            <select id="category">
+              <option value="Kuliah">Kuliah</option>
+              <option value="Organisasi">Organisasi</option>
+              <option value="Pribadi">Pribadi</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="priority">Prioritas</label>
+            <select id="priority">
+              <option value="tinggi">Tinggi</option>
+              <option value="sedang" selected>Sedang</option>
+              <option value="santai">Santai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="remind-before">Pengingat</label>
+          <select id="remind-before">
+            <option value="0">Saat deadline</option>
+            <option value="15">15 menit sebelumnya</option>
+            <option value="30">30 menit sebelumnya</option>
+            <option value="60" selected>1 jam sebelumnya</option>
+            <option value="1440">1 hari sebelumnya</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="add-cancel-btn" class="btn-secondary">Batal</button>
+          <button type="submit" id="submit-btn" class="btn-primary">Tambah Tugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail Tugas -->
+  <div id="detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modal-badges" class="task-badges"></div>
+        <button id="modal-close-btn" type="button" class="btn-icon-sm" aria-label="Tutup detail">✕</button>
+      </div>
+
+      <h2 id="modal-title" class="modal-title"></h2>
+
+      <div class="modal-meta">
+        <p id="modal-deadline"></p>
+        <p id="modal-countdown" class="task-countdown mono"></p>
+        <p id="modal-status"></p>
+      </div>
+
+      <div class="modal-notes-wrap">
+        <span class="modal-section-label">Catatan</span>
+        <div id="modal-notes" class="modal-notes"></div>
+      </div>
+
+      <!-- Timer Fokus -->
+      <div class="modal-focus-wrap">
+        <div class="focus-header">
+          <span id="focus-label" class="modal-section-label">Timer Fokus (25 Menit)</span>
+          <span id="focus-status" class="focus-status">Siap</span>
+        </div>
+
+        <div class="focus-setup">
+          <input
+            type="number"
+            id="focus-minutes-input"
+            class="mono"
+            min="1"
+            max="180"
+            value="25"
+            aria-label="Atur durasi fokus dalam menit"
+          />
+          <button id="focus-set-btn" type="button" class="btn-secondary btn-sm">Set</button>
+          <div class="focus-presets">
+            <button type="button" class="preset-btn mono" data-min="15">15m</button>
+            <button type="button" class="preset-btn mono" data-min="25">25m</button>
+            <button type="button" class="preset-btn mono" data-min="45">45m</button>
+          </div>
+        </div>
+
+        <div class="focus-body">
+          <span id="focus-display" class="focus-display mono">25:00</span>
+          <div class="focus-actions">
+            <button id="focus-start-btn" type="button" class="btn-primary btn-sm">Mulai</button>
+            <button id="focus-pause-btn" type="button" class="btn-secondary btn-sm hidden">Jeda</button>
+            <button id="focus-reset-btn" type="button" class="btn-secondary btn-sm">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tugas / Checklist -->
+      <div class="modal-subtasks-wrap">
+        <div class="subtasks-header">
+          <span class="modal-section-label">Sub-tugas</span>
+          <span id="subtask-progress-text" class="subtask-progress-text mono">0/0</span>
+        </div>
+
+        <div class="progress-track progress-track-sm">
+          <div id="subtask-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <form id="subtask-form" class="subtask-form">
+          <input type="text" id="subtask-input" placeholder="Tambah langkah kecil..." aria-label="Tambah sub-tugas" />
+          <button type="submit" class="btn-secondary btn-sm">Tambah</button>
+        </form>
+
+        <ul id="subtask-list" class="subtask-list"></ul>
+      </div>
+
+      <div class="modal-actions modal-actions-split">
+        <button id="modal-delete-btn" type="button" class="btn-ghost-danger btn-sm">Hapus</button>
+        <div class="modal-actions-group">
+          <button id="modal-pin-btn" type="button" class="btn-secondary btn-sm">Pin</button>
+          <button id="modal-edit-btn" type="button" class="btn-secondary btn-sm">Edit</button>
+          <button id="modal-toggle-btn" type="button" class="btn-primary btn-sm">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Tugas -->
+  <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="edit-modal-heading" class="modal-title">Edit Tugas</h2>
+        <button id="edit-close-btn" type="button" class="btn-icon-sm" aria-label="Tutup edit">✕</button>
+      </div>
+
+      <form id="edit-form" class="modal-form">
+        <div class="field">
+          <label for="edit-title">Judul</label>
+          <input type="text" id="edit-title" placeholder="Judul tugas..." required />
+        </div>
+
+        <div class="field">
+          <label for="edit-notes">Catatan (opsional)</label>
+          <textarea id="edit-notes" rows="3" placeholder="Link Drive, ketentuan, atau detail singkat..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="edit-deadline">Deadline</label>
+          <input type="datetime-local" id="edit-deadline" required />
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="edit-category">Kategori</label>
+            <select id="edit-category">
+              <option value="Kuliah">Kuliah</option>
+              <option value="Organisasi">Organisasi</option>
+              <option value="Pribadi">Pribadi</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-priority">Prioritas</label>
+            <select id="edit-priority">
+              <option value="tinggi">Tinggi</option>
+              <option value="sedang">Sedang</option>
+              <option value="santai">Santai</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="edit-remind-before">Pengingat</label>
+          <select id="edit-remind-before">
+            <option value="0">Saat deadline</option>
+            <option value="15">15 menit sebelumnya</option>
+            <option value="30">30 menit sebelumnya</option>
+            <option value="60">1 jam sebelumnya</option>
+            <option value="1440">1 hari sebelumnya</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="edit-cancel-btn" class="btn-secondary">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-heading">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-heading" class="modal-title">Hapus Tugas?</h2>
+        <button id="delete-close-btn" type="button" class="btn-icon-sm" aria-label="Tutup konfirmasi">✕</button>
+      </div>
+
+      <p id="delete-confirm-text" class="modal-confirm-text"></p>
+
+      <div class="modal-actions">
+        <button id="delete-cancel-btn" type="button" class="btn-secondary">Batal</button>
+        <button id="delete-confirm-btn" type="button" class="btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Alarm Waktu Habis -->
+  <div id="alarm-modal" class="modal-overlay alarm-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="alarm-modal-heading">
+    <div class="modal-card modal-card-sm alarm-card">
+      <h2 id="alarm-modal-heading" class="alarm-title">Waktu Habis!</h2>
+      <p id="alarm-task-title" class="alarm-text">Sesi fokus lu sudah selesai.</p>
+      <div class="alarm-actions">
+        <button id="alarm-snooze-btn" type="button" class="btn-secondary">Tambah 5 Menit</button>
+        <button id="alarm-done-btn" type="button" class="btn-primary">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
