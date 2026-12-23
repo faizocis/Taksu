@@ -12,6 +12,7 @@ const notifStatusText = document.getElementById("notif-status-text");
 const exportBtn = document.getElementById("export-btn");
 const importBtn = document.getElementById("import-btn");
 const importFileInput = document.getElementById("import-file-input");
+const guideBtn = document.getElementById("guide-btn");
 
 const moodText = document.getElementById("mood-text");
 const toastContainer = document.getElementById("toast-container");
@@ -87,6 +88,11 @@ const alarmModal = document.getElementById("alarm-modal");
 const alarmTaskTitle = document.getElementById("alarm-task-title");
 const alarmSnoozeBtn = document.getElementById("alarm-snooze-btn");
 const alarmDoneBtn = document.getElementById("alarm-done-btn");
+
+// Modal Cara Pemakaian elements
+const guideModal = document.getElementById("guide-modal");
+const guideCloseBtn = document.getElementById("guide-close-btn");
+const guideOkBtn = document.getElementById("guide-ok-btn");
 
 // Subtask elements
 const subtaskForm = document.getElementById("subtask-form");
@@ -660,7 +666,22 @@ themeToggleBtn.addEventListener("click", () => {
   showToast(nextTheme === "dark" ? "Mode gelap aktif." : "Mode terang aktif.");
 });
 
-// --- Mood Tracker ---
+// --- Mood Tracker & Scroll/Drag Quote ---
+function syncMoodScrollState() {
+  const maxScroll = Math.max(0, moodText.scrollWidth - moodText.clientWidth);
+  const padAllowance = moodText.classList.contains("is-scrollable") ? 16 : 2;
+  const isScrollable = maxScroll > padAllowance;
+
+  moodText.classList.toggle("is-scrollable", isScrollable);
+  if (!isScrollable) {
+    moodText.classList.remove("at-start", "at-end");
+    return;
+  }
+
+  moodText.classList.toggle("at-start", moodText.scrollLeft <= 2);
+  moodText.classList.toggle("at-end", moodText.scrollLeft >= maxScroll - 2);
+}
+
 function updateMoodText() {
   const total = tasks.length;
   const now = Date.now();
@@ -684,7 +705,57 @@ function updateMoodText() {
     text = `${activeCount} tugas aktif nunggu dieksekusi.`;
   }
 
-  moodText.textContent = text;
+  if (moodText.textContent !== text) {
+    moodText.textContent = text;
+    moodText.scrollLeft = 0;
+  }
+  syncMoodScrollState();
+}
+
+let isMoodDragging = false;
+let moodStartX = 0;
+let moodStartScrollLeft = 0;
+
+moodText.addEventListener("mousedown", (e) => {
+  if (moodText.scrollWidth <= moodText.clientWidth + 2) return;
+  isMoodDragging = true;
+  moodStartX = e.clientX;
+  moodStartScrollLeft = moodText.scrollLeft;
+  moodText.classList.add("is-dragging");
+});
+
+window.addEventListener("mousemove", (e) => {
+  if (!isMoodDragging) return;
+  e.preventDefault();
+  moodText.scrollLeft = moodStartScrollLeft - (e.clientX - moodStartX) * 1.3;
+});
+
+function stopMoodDrag() {
+  if (!isMoodDragging) return;
+  isMoodDragging = false;
+  moodText.classList.remove("is-dragging");
+}
+
+window.addEventListener("mouseup", stopMoodDrag);
+window.addEventListener("blur", stopMoodDrag);
+
+moodText.addEventListener(
+  "wheel",
+  (e) => {
+    if (moodText.scrollWidth <= moodText.clientWidth + 2) return;
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      moodText.scrollLeft += e.deltaY;
+    }
+  },
+  { passive: false }
+);
+
+moodText.addEventListener("scroll", syncMoodScrollState);
+window.addEventListener("resize", syncMoodScrollState);
+window.addEventListener("load", syncMoodScrollState);
+if (document.fonts && typeof document.fonts.ready?.then === "function") {
+  document.fonts.ready.then(syncMoodScrollState);
 }
 
 // --- Scroll Lock Modal ---
@@ -694,9 +765,30 @@ function syncModalOpenState() {
     !detailModal.classList.contains("hidden") ||
     !editModal.classList.contains("hidden") ||
     !deleteModal.classList.contains("hidden") ||
-    !alarmModal.classList.contains("hidden");
+    !alarmModal.classList.contains("hidden") ||
+    !guideModal.classList.contains("hidden");
   document.body.classList.toggle("modal-open", anyOpen);
 }
+
+// --- Modal Cara Pemakaian ---
+function openGuideModal() {
+  closeSettingsMenu();
+  guideModal.classList.remove("hidden");
+  syncModalOpenState();
+}
+
+function closeGuideModal() {
+  guideModal.classList.add("hidden");
+  syncModalOpenState();
+}
+
+guideBtn.addEventListener("click", openGuideModal);
+guideCloseBtn.addEventListener("click", closeGuideModal);
+guideOkBtn.addEventListener("click", closeGuideModal);
+
+guideModal.addEventListener("click", (e) => {
+  if (e.target === guideModal) closeGuideModal();
+});
 
 // --- Modal Tambah Tugas ---
 function openAddTaskModal() {
@@ -1262,6 +1354,7 @@ document.addEventListener("keydown", (e) => {
     if (!deleteModal.classList.contains("hidden")) closeDeleteModal();
     else if (!editModal.classList.contains("hidden")) closeEditModal();
     else if (!addTaskModal.classList.contains("hidden")) closeAddTaskModal();
+    else if (!guideModal.classList.contains("hidden")) closeGuideModal();
     else if (!detailModal.classList.contains("hidden")) closeDetailModal();
   }
 });

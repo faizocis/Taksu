@@ -82,6 +82,17 @@
               </svg>
               <span>Import Backup (.json)</span>
             </button>
+
+            <div class="dropdown-divider"></div>
+
+            <button id="guide-btn" type="button" class="dropdown-item" role="menuitem">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Cara Pemakaian</span>
+            </button>
           </div>
           <input type="file" id="import-file-input" accept="application/json,.json" class="hidden" />
         </div>
@@ -424,6 +435,176 @@
       <div class="alarm-actions">
         <button id="alarm-snooze-btn" type="button" class="btn-secondary">Tambah 5 Menit</button>
         <button id="alarm-done-btn" type="button" class="btn-primary">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cara Pemakaian -->
+  <div id="guide-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-card guide-card">
+      <div class="modal-header">
+        <h2 id="guide-modal-title" class="modal-title">Cara Pake Taksu</h2>
+        <button id="guide-close-btn" type="button" class="btn-icon-sm" aria-label="Tutup panduan">✕</button>
+      </div>
+
+      <p class="guide-intro">
+        Nahh bro, biar lo ga bingung pencet-pencet tombolnya, gwe jelasin satu-satu di sini. Santuy aja, fiturnya ga ribet kok, tinggal ikutin yakk.
+      </p>
+
+      <div class="guide-group">
+        <span class="modal-section-label">Bagian Atas (Topbar)</span>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Logo &amp; Quote</span>
+              <span class="guide-item-title">Ikon Kucing + Quote Geser</span>
+            </div>
+            <p class="guide-item-desc">Kucing di kiri nama Taksu. mood nya ikut tema: ceria klo di Wine, dingin klo di Deep Sky. Quote di bawahnya otomatis update sesuai beban tugas lo, klo kepanjangan di HP tinggal geser kanan-kiri aja (di laptop bisa di-drag atau scroll).</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">+ Tugas</span>
+              <span class="guide-item-title">Tombol Tambah Tugas</span>
+            </div>
+            <p class="guide-item-desc">Tombol terang di kanan atas buat bikin tugas baru. Isi Judul, Catatan opsional (klo lo taruh link otomatis bisa diklik), Deadline, Kategori, Prioritas (Tinggi / Sedang / Santai), sama Pengingatnya mau bunyi kapan sebelum deadline.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Bulan / Matahari</span>
+              <span class="guide-item-title">Tombol Ganti Tema</span>
+            </div>
+            <p class="guide-item-desc">Sekali klik langsung ganti vibes. Mode terang pake tema <strong>Wine</strong> (mawar &amp; kelopak jatuh), mode gelap pake tema <strong>Deep Sky</strong> (planet &amp; bintang jatuh). Pilihan lo otomatis kesimpen kok.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Ikon Gerigi</span>
+              <span class="guide-item-title">Menu Pengaturan</span>
+            </div>
+            <p class="guide-item-desc">Isinya ada 4 tombol: <strong>Aktifkan Notifikasi</strong> (biar pengingat deadline &amp; timer muncul di browser), <strong>Export Backup (.json)</strong> (simpen semua tugas ke file), <strong>Import Backup (.json)</strong> (balikin atau gabungin data dari file backup), sama <strong>Cara Pemakaian</strong> klo sewaktu-waktu lo lupa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-group">
+        <span class="modal-section-label">Beranda, Cari &amp; Filter</span>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Statistik</span>
+              <span class="guide-item-title">3 Kartu Ringkasan (Bento)</span>
+            </div>
+            <p class="guide-item-desc">Biar kelihatan lo beneran produktif apa cuma wacana doang: ada <strong>Progres Selesai</strong> (persen + bar), <strong>Aktif &amp; Telat</strong> (sisa tugas &amp; yang kelewat deadline), sama <strong>Fokus Hari Ini</strong> (total durasi &amp; sesi timer hari ini).</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Cari</span>
+              <span class="guide-item-title">Kolom Pencarian</span>
+            </div>
+            <p class="guide-item-desc">Klo list tugas lo udah numpuk parah, langsung ketik judul, kategori, atau isi catatan di sini biar sat-set ketemu tanpa scroll sampe jempol pegel.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Tab Filter</span>
+              <span class="guide-item-title">Semua / Belum / Selesai / Telat</span>
+            </div>
+            <p class="guide-item-desc">Pencet tab ini buat misahin tugas sesuai statusnya, lengkap sama itungan angkanya di sebelah kanan.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Bersihin Selesai</span>
+              <span class="guide-item-title">Hapus Sekaligus Tugas Beres</span>
+            </div>
+            <p class="guide-item-desc">Tombol merah ini muncul otomatis klo udah ada tugas yang lo centang selesai. Dipencet bakal ngapus semua yang udah kelar sekaligus (tenang, ada konfirmasinya dulu).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-group">
+        <span class="modal-section-label">Di Kartu Tugas</span>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Bulatan Kiri</span>
+              <span class="guide-item-title">Centang Selesai</span>
+            </div>
+            <p class="guide-item-desc">Tugas udah beres? Langsung klik bulatan di kiri kartu. Ga perlu buka detail dulu, otomatis kecoret dan progres lo langsung naik.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Pin Kanan</span>
+              <span class="guide-item-title">Sematkan Tugas</span>
+            </div>
+            <p class="guide-item-desc">Ada tugas penting banget atau rawan kelupaan? Pencet ikon pin di kanan kartu biar nangkring terus paling atas dan warna kartunya beda sendiri.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Klik Kartu</span>
+              <span class="guide-item-title">Buka Detail Tugas</span>
+            </div>
+            <p class="guide-item-desc">Pencet area tengah kartu buat buka detail lengkap: baca catatan full, ngeklik link, nyalain Timer Fokus, ngatur Sub-tugas, sampe Edit atau Hapus.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-group">
+        <span class="modal-section-label">Di Dalam Detail Tugas</span>
+        <div class="guide-list">
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Set / 15m 25m 45m</span>
+              <span class="guide-item-title">Atur Durasi Timer Fokus</span>
+            </div>
+            <p class="guide-item-desc">Ketik manual 1–180 menit terus pencet <strong>Set</strong> (atau enter), atau pilih cepet pake tombol <strong>15m</strong>, <strong>25m</strong>, <strong>45m</strong>.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Mulai / Jeda / Reset</span>
+              <span class="guide-item-title">Kontrol Timer Fokus</span>
+            </div>
+            <p class="guide-item-desc">Pencet <strong>Mulai</strong> buat jalanin fokus, <strong>Jeda</strong> klo mau napas bentar, sama <strong>Reset</strong> klo mau ngulang dari awal. Pas waktu habis bakal bunyi alarm + muncul tombol <strong>Tambah 5 Menit</strong> atau <strong>Selesai</strong>.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Mini Timer</span>
+              <span class="guide-item-title">Bar Melayang di Bawah</span>
+            </div>
+            <p class="guide-item-desc">Klo detail tugasnya lo tutup pas timer masih jalan atau dijeda, timer tetep nongol di bawah layar. Ada tombol <strong>Jeda / Lanjut</strong>, <strong>Detail</strong> (balik ke tugasnya), sama <strong>✕</strong> (reset). Klik nama tugasnya juga langsung balik ke detail kok.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Sub-tugas</span>
+              <span class="guide-item-title">Tambah, Ceklis &amp; ✕ Hapus</span>
+            </div>
+            <p class="guide-item-desc">Klo tugasnya gede bikin mager, pecah aja jadi langkah-langkah kecil, pencet <strong>Tambah</strong>, terus centang satu-satu. Salah ketik? Hapus pake ikon <strong>✕</strong> di kanan sub-tugasnya.</p>
+          </div>
+
+          <div class="guide-item">
+            <div class="guide-item-head">
+              <span class="guide-badge">Hapus / Pin / Edit / Selesai</span>
+              <span class="guide-item-title">Tombol Aksi Bawah</span>
+            </div>
+            <p class="guide-item-desc"><strong>Hapus</strong> buat buang tugas (ada konfirmasi biar ga kepencet), <strong>Pin / Unpin</strong> buat nempelin ke atas, <strong>Edit</strong> buat ubah judul/catatan/deadline/pengingat, sama <strong>Tandai Selesai / Buka Lagi</strong> buat ganti status. Di laptop lo juga bisa pencet <strong>Esc</strong> buat nutup modal cepet.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="guide-note">
+        Catatan penting nihh bro: data Taksu masih kesimpen lokal di browser (<code>localStorage</code>), jadi tugas di HP sama laptop ga nyambung otomatis. Klo mau pindah perangkat atau jaga-jaga biar aman pas bersihin cache, rajin <strong>Export Backup (.json)</strong> lewat ikon gerigi terus <strong>Import</strong> di perangkat satunya yakk.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="guide-ok-btn" class="btn-primary">Gasken, Ngerti!</button>
       </div>
     </div>
   </div>
